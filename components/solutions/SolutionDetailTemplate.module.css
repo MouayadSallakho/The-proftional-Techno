@@ -1,0 +1,253 @@
+.page {
+  background: var(--bg);
+  color: var(--text);
+  min-block-size: 100vh;
+}
+
+/* ============================ Hero ============================ */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-y);
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 70% 15%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.heroGlow {
+  position: absolute;
+  inset-block-start: -25%;
+  inset-inline-end: -10%;
+  inline-size: 55%;
+  block-size: 70%;
+  background: radial-gradient(circle at 60% 40%, var(--accent-glow), transparent 60%);
+  filter: blur(30px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.heroCopy {
+  max-inline-size: 640px;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  margin-block-end: var(--space-5);
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.breadcrumb:hover {
+  color: var(--accent);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+}
+.eyebrowDot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-block-end: var(--space-5);
+}
+
+.subtitle {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 56ch;
+  margin-block-end: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+/* What's included — quick capability chips */
+.included {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border);
+}
+.includedLabel {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-block-end: var(--space-4);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+.chipDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---------- Hero visual (code-generated, no raster) ---------- */
+.visual {
+  display: flex;
+  justify-content: center;
+}
+.visualFrame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 460px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.visualHalo {
+  position: absolute;
+  inset: 12%;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    conic-gradient(from 200deg at 55% 45%, transparent, var(--accent-soft), transparent 55%);
+  border: 1px solid var(--border);
+}
+.visualRing {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glow-accent);
+}
+.visualGlyph {
+  position: relative;
+  z-index: var(--z-raised);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 120px;
+  block-size: 120px;
+  border-radius: var(--radius-xl);
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.tick {
+  position: absolute;
+  inline-size: 18px;
+  block-size: 18px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.tickTL { inset-block-start: 0; inset-inline-start: 0; border-block-start-width: 2px; border-inline-start-width: 2px; }
+.tickTR { inset-block-start: 0; inset-inline-end: 0; border-block-start-width: 2px; border-inline-end-width: 2px; }
+.tickBL { inset-block-end: 0; inset-inline-start: 0; border-block-end-width: 2px; border-inline-start-width: 2px; }
+.tickBR { inset-block-end: 0; inset-inline-end: 0; border-block-end-width: 2px; border-inline-end-width: 2px; }
+
+/* ============================ Other solutions ============================ */
+.others {
+  position: relative;
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+}
+.othersInner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.othersHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-8);
+}
+.othersTitle {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  max-inline-size: 20ch;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  white-space: nowrap;
+  transition: gap var(--dur-base) var(--ease-standard);
+}
+.backLink:hover {
+  gap: var(--space-3);
+}
+
+/* ============================ Desktop ============================ */
+@media (min-width: 992px) {
+  .heroInner {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-10);
+  }
+}

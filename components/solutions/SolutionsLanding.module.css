@@ -1,0 +1,210 @@
+.page {
+  background: var(--bg);
+  color: var(--text);
+  min-block-size: 100vh;
+}
+
+/* ============================ Hero ============================ */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-y);
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 60% at 30% 15%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.heroGlow {
+  position: absolute;
+  inset-block-start: -25%;
+  inset-inline-start: -10%;
+  inline-size: 55%;
+  block-size: 70%;
+  background: radial-gradient(circle at 40% 40%, var(--accent-glow), transparent 60%);
+  filter: blur(30px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.heroCopy {
+  max-inline-size: 660px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+}
+.eyebrowLine {
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-block-end: var(--space-4);
+}
+
+.lead {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--text);
+  max-inline-size: 46ch;
+  margin-block-end: var(--space-4);
+}
+
+.subtitle {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 58ch;
+  margin-block-end: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Disciplines rail (decorative preview of the five lines) */
+.rail {
+  display: grid;
+  gap: var(--space-3);
+}
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+.railItem:hover {
+  transform: translateX(4px);
+  border-color: var(--border-strong);
+}
+[dir="rtl"] .railItem:hover {
+  transform: translateX(-4px);
+}
+.railGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.railName {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+/* ============================ Sections ============================ */
+.section,
+.value {
+  padding-block: var(--section-y);
+}
+.value {
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+}
+.sectionInner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Value cards */
+.valueGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-block-start: var(--space-8);
+}
+.valueCard {
+  position: relative;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.valueNum {
+  display: block;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.valueCardTitle {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  margin-block-end: var(--space-2);
+}
+.valueText {
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+}
+
+/* ============================ Desktop ============================ */
+@media (min-width: 768px) {
+  .valueGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .heroInner {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-10);
+  }
+  .rail {
+    gap: var(--space-4);
+  }
+}

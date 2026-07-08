@@ -1,0 +1,276 @@
+/* =========================
+   Global Reset
+========================= */
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  background-color: #fff;
+  color: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================
+   Media Defaults
+========================= */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================
+   Element Reset
+========================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* =========================
+   Language Helpers
+========================= */
+
+.font-english {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-arabic {
+  font-family: var(--font-tajawal), sans-serif;
+}
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="ltr"] {
+  text-align: left;
+}
+
+/* =========================
+   English Font Helpers
+========================= */
+
+.en-thin-family {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.en-regular-family {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.en-medium-family {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.en-semibold-family {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.en-bold-family {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* =========================
+   Arabic Font Helpers
+========================= */
+
+.ar-thin-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.ar-regular-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.ar-medium-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.ar-bold-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* =========================
+   Weight Utilities
+========================= */
+
+.fw-thin {
+  font-weight: 200;
+}
+
+.fw-regular {
+  font-weight: 400;
+}
+
+.fw-medium {
+  font-weight: 500;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
+.fw-italic {
+  font-style: italic;
+}
+
+/* =========================
+   Accessibility Foundation (Phase 3A)
+   Additive, non-invasive rules. Design tokens live in styles/tokens.css
+   (imported in app/layout.js before this file). These do NOT restyle
+   existing pages — they only add a visible focus ring and honor
+   prefers-reduced-motion globally.
+========================= */
+
+/* Visible, token-driven focus ring for keyboard users on every interactive
+   element. Uses outline so it works on any background (current light pages
+   and future dark surfaces) and never affects layout. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, #4d82f5);
+  outline-offset: var(--focus-ring-offset, 2px);
+  border-radius: var(--radius-sm, 8px);
+}
+
+/* Global reduced-motion safety net. Fixes the analysis finding that several
+   effects (Swiper autoplay, hero arrow, count-up) ignored user preference.
+   Motion-driven components additionally gate in JS via useReducedMotion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Screen-reader-only utility (token-free, dependency-free) available to new
+   components that need it without relying on Bootstrap's class. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================
+   Dark-theme canvas (scoped, route-safe)
+   Only a page that explicitly opts in with [data-dark-canvas] (currently the
+   redesigned Home) gets a dark html/body background — this removes the white
+   overscroll/rubber-band flash on that page WITHOUT affecting the light inner
+   pages. NOTE: the shared SiteHeader/SiteFooter carry data-theme="dark" for
+   their own theming, so keying on that would darken every page that uses the
+   new chrome; we deliberately key on the page-level marker instead. Uses :has()
+   (supported by the project's modern target).
+========================= */
+html:has([data-dark-canvas]),
+html:has([data-dark-canvas]) body {
+  background-color: var(--bg);
+}
+
+/* =========================
+   RTL directional-icon helper
+   Add class "rtlFlip" to a forward-pointing (arrow) icon so it mirrors under
+   Arabic/RTL. Non-directional icons (mail, etc.) must NOT use this class.
+   English/LTR is unchanged.
+========================= */
+[dir="rtl"] .rtlFlip {
+  transform: scaleX(-1);
+}

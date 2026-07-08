@@ -1,0 +1,508 @@
+/* ============================================================================
+   MainAccordion — "What We Deliver" deep-dive, used on the 5 solution detail
+   pages. Premium DARK enterprise theme, driven by design tokens. The accent is
+   supplied by data-solution="<variant>" on the section (tokens.css maps it to
+   --accent / --accent-soft / --accent-glow / --accent-contrast), so it matches
+   each solution's hero: strato=teal, power=yellow, cyber=blue, smart=purple,
+   graphic=pink. The old white/light block is gone.
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding-block: var(--section-y, 96px);
+  background: var(--bg);
+  color: var(--text);
+  border-block-start: 1px solid var(--border);
+  overflow: clip;
+}
+
+/* Soft accent glow + faint blueprint grid — tasteful, decorative. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -20%;
+  inset-inline-end: -10%;
+  inline-size: 55%;
+  block-size: 60%;
+  background: radial-gradient(circle at 60% 40%, var(--accent-glow), transparent 60%);
+  opacity: 0.35;
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* The variant classes are retained for backwards-compat but the accent now
+   comes from the [data-solution] token channels — no hard-coded hexes. */
+.variantStrato,
+.variantCyber,
+.variantPower,
+.variantSmart,
+.variantGraphic {
+  /* intentionally empty: accent resolved via data-solution */
+}
+
+/* section heading */
+.headingBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.line {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+  display: block;
+}
+.headingBlock p {
+  margin: 0;
+  font-weight: var(--fw-semibold, 600);
+  font-size: var(--fs-eyebrow, clamp(13px, 1vw, 15px));
+  line-height: 1;
+  letter-spacing: var(--tracking-eyebrow, 0.12em);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sectionTitle {
+  margin: 0 0 26px;
+  font-weight: var(--fw-extrabold, 800);
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight, -0.03em);
+  color: var(--text);
+}
+
+/* desktop tabs — dark underline tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-bottom: 10px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  position: relative;
+  padding: 6px 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: var(--fw-medium, 500);
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.2;
+  color: var(--text-muted);
+  transition: color 0.24s ease;
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -11px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab:focus-visible {
+  outline: none;
+  color: var(--text);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(77, 130, 245, 0.5));
+  border-radius: var(--radius-sm, 8px);
+}
+.tabActive {
+  color: var(--accent);
+  font-weight: var(--fw-bold, 700);
+}
+.tabActive::after {
+  transform: scaleX(1);
+}
+
+/* mobile tabs */
+.mobileTabs {
+  display: none;
+  margin-bottom: 30px;
+}
+.mobileTabsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--accent);
+}
+.mobileNavBtn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.mobileNavBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.mobileNavBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(77, 130, 245, 0.5));
+}
+.mobileNavBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mobileCurrent {
+  flex: 1;
+  text-align: center;
+  font-weight: var(--fw-semibold, 600);
+  font-size: 15px;
+  color: var(--accent);
+}
+.mobileDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.mobileDot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.mobileDot:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(77, 130, 245, 0.5));
+}
+.mobileDotActive {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* content */
+.content {
+  animation: contentFade 0.45s ease;
+}
+@keyframes contentFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contentHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 34px;
+  font-weight: var(--fw-bold, 700);
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.3;
+  color: var(--text);
+}
+.starIcon {
+  flex-shrink: 0;
+  color: var(--accent);
+  display: inline-flex;
+}
+
+.blockTitle {
+  margin: 0 0 24px;
+  font-weight: var(--fw-semibold, 600);
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.3;
+  color: var(--text);
+}
+
+/* workflow */
+.workflowList {
+  columns: 2;
+  column-gap: 56px;
+  margin-bottom: 48px;
+}
+.wfItem {
+  break-inside: avoid;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wfCheck {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--accent);
+  display: inline-flex;
+}
+.wfText {
+  min-width: 0;
+}
+.wfText strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: var(--fw-semibold, 600);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.35;
+  color: var(--text);
+}
+.wfText span {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(13px, 1.05vw, 14px);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* capabilities */
+.capsDesktop {
+  display: block;
+}
+.capsMobile {
+  display: none;
+}
+
+@property --capAngle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
+}
+
+.capCard {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 26px;
+  border-radius: var(--radius-2xl, 24px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.35s ease, background-color 0.35s ease,
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.capCardFeatured {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.capCard:hover {
+  transform: translateY(-5px);
+  background-color: var(--surface-2);
+  border-color: transparent;
+  box-shadow: var(--glow-accent, 0 22px 46px -20px var(--accent-glow));
+}
+
+/* gradient border — accent at top-left, fading out */
+.capCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 50%, transparent) 22%,
+    transparent 52%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.capCardFeatured::before,
+.capCard:hover::before {
+  opacity: 1;
+}
+
+/* travelling light that sweeps around the border on hover */
+.capCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--capAngle),
+    transparent 0%,
+    transparent 68%,
+    var(--accent) 84%,
+    var(--text) 91%,
+    var(--accent) 97%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.capCard:hover::after {
+  opacity: 1;
+  animation: capSpin 2.6s linear infinite;
+}
+@keyframes capSpin {
+  to {
+    --capAngle: 495deg;
+  }
+}
+
+.capTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.capNumber {
+  flex-shrink: 0;
+  font-weight: var(--fw-semibold, 600);
+  font-size: 18px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.capLine {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dotted var(--border-strong);
+}
+.capBody {
+  margin-top: auto;
+}
+.capCard h4 {
+  margin: 0 0 10px;
+  font-weight: var(--fw-semibold, 600);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.25;
+  color: var(--text);
+}
+.capCard p {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(13px, 1.05vw, 14px);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* capabilities swiper (mobile) — themed pagination on dark */
+.capsSwiper {
+  --swiper-pagination-color: var(--accent);
+  --swiper-pagination-bullet-inactive-color: var(--border-strong);
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  padding-bottom: 10px;
+}
+
+/* extra block */
+.extraBlock {
+  margin-top: 48px;
+}
+.extraQuote {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  max-width: 760px;
+  font-weight: 400;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.quoteDot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* RTL */
+[dir="rtl"] .sectionTitle,
+[dir="rtl"] .contentHeading,
+[dir="rtl"] .blockTitle,
+[dir="rtl"] .wfText strong,
+[dir="rtl"] .wfText span {
+  text-align: right;
+}
+[dir="rtl"] .tab::after {
+  transform-origin: right;
+}
+
+/* responsive */
+@media (max-width: 991.98px) {
+  .section {
+    padding-block: 64px;
+  }
+  .tabs {
+    display: none;
+  }
+  .mobileTabs {
+    display: block;
+  }
+  .workflowList {
+    column-gap: 36px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section {
+    padding-block: 52px;
+  }
+  .workflowList {
+    columns: 1;
+    margin-bottom: 36px;
+  }
+  .capsDesktop {
+    display: none;
+  }
+  .capsMobile {
+    display: block;
+  }
+  .capCard {
+    min-height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .capCard,
+  .capCard::before,
+  .capCard::after,
+  .tab::after,
+  .mobileDot {
+    animation: none !important;
+    transition: none !important;
+  }
+  .capCard:hover::after {
+    opacity: 0;
+  }
+}

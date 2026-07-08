@@ -1,0 +1,137 @@
+/* SiteFooter — dark, token-driven, RTL-safe. */
+
+.footer {
+  background: var(--bg);
+  color: var(--text);
+  border-block-start: 1px solid var(--border);
+  padding-block: var(--space-10) var(--space-6);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.topTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-6);
+}
+
+.dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+/* Get in touch */
+.ctaTitle {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  margin-block-end: var(--space-3);
+}
+
+.ctaText {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  max-inline-size: 52ch;
+  margin-block-end: var(--space-5);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.mapWrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  max-inline-size: 460px;
+}
+
+.mapFrame {
+  display: block;
+  filter: grayscale(0.3) contrast(1.05);
+}
+
+/* Link groups */
+.groupTitle {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  margin-block-end: var(--space-4);
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.link {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+address.linkGroup {
+  font-style: normal;
+}
+
+/* Bottom */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-start: var(--space-10);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--border);
+}
+
+.footerLogo {
+  block-size: auto;
+  width: auto;
+  max-block-size: 34px;
+  opacity: 0.9;
+}
+
+.copyright {
+  color: var(--text-faint);
+  font-size: var(--fs-caption);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: var(--space-8);
+  }
+  .bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

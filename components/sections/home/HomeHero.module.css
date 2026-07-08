@@ -1,0 +1,334 @@
+.hero {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  overflow: clip;
+  padding-block: clamp(3rem, 7vw, 6rem) var(--section-y);
+}
+
+/* Blueprint grid underlay — the "engineered" motif. */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 70% 20%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Single restrained accent glow (not blob soup). */
+.glow {
+  position: absolute;
+  inset-block-start: -20%;
+  inset-inline-end: -10%;
+  inline-size: 60%;
+  block-size: 70%;
+  background: radial-gradient(circle at 60% 40%, var(--accent-glow), transparent 60%);
+  filter: blur(30px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.copy {
+  max-inline-size: 640px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+}
+
+.eyebrowLine {
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-block-end: var(--space-5);
+}
+
+/* "Signal punctuation": the trailing "!" is an accent-colored signal that blips
+   periodically (opacity + transform only -> no layout shift/CLS; inline-block
+   keeps its box reserved). A static soft glow reads as a live signal tick. Under
+   reduced motion the global rule (globals.css) collapses the animation to a
+   single frame, leaving a static "!" in its resting state. */
+.signalMark {
+  display: inline-block;
+  color: var(--accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+  will-change: opacity, transform;
+  animation: signalBlip 4.6s ease-in-out 1.4s infinite;
+}
+
+@keyframes signalBlip {
+  0%,
+  80%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  86% {
+    opacity: 0.15;
+    transform: scale(0.88);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  96% {
+    transform: scale(1);
+  }
+}
+
+.subtitle {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 52ch;
+  margin-block-end: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+/* Credibility trust row (decision-maker signal). */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border);
+}
+
+.trustItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trustValue {
+  display: flex;
+  align-items: baseline;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  /* Numerals are always LTR (e.g. "1,900+"), even under RTL. */
+  direction: ltr;
+}
+
+.trustSuffix {
+  color: var(--accent);
+  margin-inline-start: 2px;
+}
+
+.trustLabel {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* Subtle entrance for supporting hero elements (NOT the h1 -> keeps LCP fast).
+   Reduced-motion is honored globally in app/globals.css (durations collapse). */
+.rise {
+  animation: heroRise var(--dur-reveal) var(--ease-standard) both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Visual / orbit */
+.visual {
+  display: flex;
+  justify-content: center;
+}
+
+.sceneFrame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  aspect-ratio: 5 / 4; /* reserve space -> no CLS when the scene mounts */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scenePoster {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 60% 45%, var(--accent-soft), transparent 60%),
+    conic-gradient(from 210deg at 60% 45%, transparent, var(--accent-soft), transparent 60%);
+  border: 1px solid var(--border);
+  opacity: 0.7;
+}
+
+/* ---------- Scene switch: compact SVG on mobile, GSAP scene on desktop ------- */
+.mobileScene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.desktopScene {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Compact mobile orbit (pure SVG/CSS) ---------- */
+.mobileOrbit {
+  inline-size: min(76vw, 360px);
+  block-size: auto;
+  color: var(--accent);
+  overflow: visible;
+}
+
+.mobileRings {
+  transform-origin: 160px 160px;
+  animation: mobileRingDrift 48s linear infinite;
+}
+
+.mobileRing {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 34%, transparent);
+  stroke-width: 1.2;
+}
+
+.mobileRingFaint {
+  stroke: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke-dasharray: 2 7;
+}
+
+.mobileSignals line {
+  stroke: color-mix(in srgb, var(--accent) 40%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+  animation: mobileSignalFlow 2.4s linear infinite;
+}
+
+.mobileHubGlow {
+  fill: var(--accent);
+  opacity: 0.16;
+  filter: blur(6px);
+  transform-origin: 160px 160px;
+  animation: mobileHubPulse 3.4s ease-in-out infinite;
+}
+
+.mobileHubCore {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent));
+}
+
+.mobileNodes {
+  color: var(--accent);
+}
+
+.mobileNode {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+  stroke-width: 1;
+}
+
+.mobileNodes > g {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mobileNodePulse 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+
+.mobileNodeGlyph {
+  color: var(--accent);
+}
+
+@keyframes mobileRingDrift {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mobileSignalFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes mobileHubPulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes mobileNodePulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 992px) {
+  .inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-10);
+  }
+  .mobileScene {
+    display: none;
+  }
+  .desktopScene {
+    display: flex;
+  }
+}

@@ -1,0 +1,52 @@
+.card {
+  position: relative;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  overflow: clip;
+}
+
+.default {
+  /* base only */
+}
+
+.outline {
+  background-color: transparent;
+  border-color: var(--border-strong);
+}
+
+.interactive {
+  transition: transform var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+
+.interactive:hover,
+.interactive:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+
+/* Accent top edge (respects [data-solution] channel) */
+.accentEdge::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: linear-gradient(
+    to right,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 25%, transparent)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive:hover,
+  .interactive:focus-within {
+    transform: none;
+  }
+}

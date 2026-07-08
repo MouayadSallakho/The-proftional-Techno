@@ -1,0 +1,466 @@
+/* SiteHeader — dark, sticky, token-driven, RTL-safe (logical properties). */
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(150%) blur(12px);
+  border-block-end: 1px solid var(--border);
+  color: var(--text);
+  /* Hide-on-scroll: translate (not display) so there is no layout shift; the
+     sticky bar slides up out of view and back. */
+  will-change: transform;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+/* Scrolled down: slide the bar fully above the viewport top. */
+.headerHidden {
+  transform: translateY(-100%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  block-size: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  block-size: auto;
+  inline-size: auto;
+  max-block-size: 40px;
+  width: auto;
+}
+
+/* ---------- Desktop nav ---------- */
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  transition: color var(--dur-base) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+.navLink:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.navLinkActive {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.chevron {
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.hasDropdown {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + 10px);
+  inset-inline-start: 0;
+  min-inline-size: 240px;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard),
+    visibility var(--dur-base);
+}
+
+.hasDropdown:hover .dropdown,
+.hasDropdown:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.dropdownItem:hover {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.dropdownDot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.langSwitch {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-3);
+  padding-block: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.langIcon {
+  display: inline-flex;
+  color: var(--text-muted);
+  margin-inline-end: var(--space-1);
+}
+
+.langBtn {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-faint);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.langBtn:hover {
+  color: var(--text);
+}
+
+.langBtnActive {
+  color: var(--accent);
+}
+
+.langDivider {
+  color: var(--text-faint);
+  font-size: var(--fs-caption);
+}
+
+/* Burger */
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  inline-size: var(--tap-min);
+  block-size: var(--tap-min);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.burger span {
+  display: block;
+  block-size: 2px;
+  inline-size: 22px;
+  margin-inline: auto;
+  background: var(--text);
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-base) var(--ease-standard),
+    opacity var(--dur-base) var(--ease-standard);
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobile drawer ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-standard), visibility var(--dur-base);
+}
+
+.scrimShow {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Full-screen overlay (mobile only): no split-panel gap, no left/right RTL
+   ambiguity, WhatsApp float now sits below it (token z-scale). Slides in as a
+   whole surface; mirrored in RTL. */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  inline-size: 100%;
+  padding: var(--space-5) var(--container-pad) var(--space-6);
+  background:
+    radial-gradient(
+      120% 80% at 100% 0%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 60%
+    ),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-emphasized);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Slide from the correct side in RTL */
+[dir="rtl"] .drawer {
+  transform: translateX(-100%);
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+/* The RTL closed rule above is (0,2,0) specificity and would otherwise beat the
+   open state; this equal-specificity rule (placed after it) lets the drawer
+   actually slide in under Arabic. */
+[dir="rtl"] .drawerOpen {
+  transform: translateX(0);
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border);
+}
+
+.drawerBrand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.drawerClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tap-min);
+  block-size: var(--tap-min);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.drawerClose:hover {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap-min);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.drawerLink:hover,
+.drawerLinkActive {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.drawerLinkActive {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+[dir="rtl"] .drawerLinkActive {
+  box-shadow: inset -3px 0 0 var(--accent);
+}
+
+.drawerGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerGroupRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerExpand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tap-min);
+  block-size: var(--tap-min);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.drawerExpand:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.drawerSub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-standard);
+}
+
+.drawerSubOpen {
+  grid-template-rows: 1fr;
+}
+
+.drawerSub > * {
+  overflow: hidden;
+}
+
+.drawerSubInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerSubLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--tap-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-body);
+  color: var(--text-faint);
+  transition: color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.drawerSubLink:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.drawerLang {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border);
+}
+
+.drawerLangBtn {
+  flex: 1;
+  min-block-size: var(--tap-min);
+  padding-block: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.drawerLangBtn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.drawerLangActive,
+.drawerLangActive:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 992px) {
+  .desktopNav {
+    display: block;
+  }
+  .langSwitch {
+    display: inline-flex;
+  }
+  .burger {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .drawer,
+  .dropdown {
+    transition: none;
+  }
+}

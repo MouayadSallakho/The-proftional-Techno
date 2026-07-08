@@ -1,0 +1,134 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  block-size: 100%;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  overflow: clip;
+  isolation: isolate;
+  transition: transform var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+/* Accent top edge — grows on hover (pairs with a [data-solution] on the card). */
+.accentBar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.card:hover .accentBar {
+  transform: scaleX(1);
+}
+
+.glow {
+  position: absolute;
+  inset-block-start: -35%;
+  inset-inline-end: -20%;
+  inline-size: 70%;
+  block-size: 70%;
+  z-index: -1;
+  background: radial-gradient(circle, var(--accent-glow), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+  pointer-events: none;
+}
+.card:hover .glow {
+  opacity: 0.55;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+
+.number {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  /* Keep the numeric label LTR even under RTL. */
+  direction: ltr;
+}
+
+.title {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--text);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.features li {
+  position: relative;
+  padding-inline-start: var(--space-4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--text-muted);
+}
+
+.features li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.5em;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+}
+
+.arrow {
+  display: inline-flex;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.card:hover .arrow {
+  transform: translateX(3px);
+}
+[dir="rtl"] .card:hover .arrow {
+  transform: translateX(-3px);
+}

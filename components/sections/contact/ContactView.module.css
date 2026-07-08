@@ -1,0 +1,335 @@
+.page {
+  background: var(--bg);
+  color: var(--text);
+  min-block-size: 100vh;
+}
+
+.sectionInner,
+.composerInner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Shared eyebrow / section title */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+}
+.eyebrowLine {
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+.sectionTitle {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  max-inline-size: 24ch;
+  margin-block-end: var(--space-8);
+}
+
+/* ============================ Hero ============================ */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-y);
+}
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 15%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.heroGlow {
+  position: absolute;
+  inset-block-start: -25%;
+  inset-inline-start: -10%;
+  inline-size: 55%;
+  block-size: 70%;
+  background: radial-gradient(circle at 40% 40%, var(--accent-glow), transparent 60%);
+  filter: blur(30px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.heroInner {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-block-end: var(--space-5);
+}
+.subtitle {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 60ch;
+  margin-block-end: var(--space-6);
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ============================ Bands ============================ */
+.band {
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+}
+
+/* Contact methods */
+.methodsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+.methodCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  block-size: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+.methodCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.methodIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.methodBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.methodTitle {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.methodValue {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.methodArrow {
+  display: inline-flex;
+  margin-inline-start: auto;
+  color: var(--accent);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.methodCard:hover .methodArrow {
+  transform: translateX(3px);
+}
+[dir="rtl"] .methodCard:hover .methodArrow {
+  transform: translateX(-3px);
+}
+
+/* Offices */
+.officesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+.officeCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.officeTitle {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  margin-block-end: var(--space-2);
+}
+.officeAddress {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  margin-block-end: var(--space-4);
+}
+.officeLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.officeLink {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  inline-size: fit-content;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.officeLink:hover {
+  color: var(--accent);
+}
+
+/* ============================ Inquiry composer ============================ */
+.composerSection {
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+}
+.composerInner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+.composerNote {
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 44ch;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--accent-soft);
+}
+.composerForm {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.label {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+.input,
+.textarea {
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font: inherit;
+  transition: border-color var(--dur-base) var(--ease-standard);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-faint);
+}
+.input:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--accent);
+}
+.textarea {
+  resize: vertical;
+  min-block-size: 8rem;
+}
+.composerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+/* ============================ Explore ============================ */
+.explore {
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+}
+.exploreTitle {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-5);
+}
+.exploreLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  transition: color var(--dur-base) var(--ease-standard), gap var(--dur-base) var(--ease-standard);
+}
+.exploreLink:hover {
+  color: var(--accent);
+  gap: var(--space-3);
+}
+
+/* ============================ Responsive ============================ */
+@media (min-width: 640px) {
+  .methodsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .composerForm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fieldFull {
+    grid-column: 1 / -1;
+  }
+  .composerActions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .officesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .methodsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .composerInner {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+  }
+}

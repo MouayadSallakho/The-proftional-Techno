@@ -1,0 +1,115 @@
+.strip {
+  background: var(--bg);
+  border-block: 1px solid var(--border);
+  padding-block: var(--space-6);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.label {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.viewport {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  /* fade edges */
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  inline-size: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+/* Pause on hover for readability */
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  flex: 0 0 auto;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-5);
+  padding-block: var(--space-3);
+  min-inline-size: 150px;
+  block-size: 64px;
+  background: #f6f8fc;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+/* High-contrast wordmark — dark navy on soft white reads clearly on the dark
+   page, unlike the faded grey logo images this replaced. */
+.wordmark {
+  font-size: 1.05rem;
+  font-weight: var(--fw-bold, 700);
+  letter-spacing: -0.01em;
+  color: #0b1524;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* move by half (one full set) since the list is duplicated */
+    transform: translateX(-50%);
+  }
+}
+
+[dir="rtl"] .track {
+  animation-name: marqueeRtl;
+}
+
+@keyframes marqueeRtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    inline-size: 100%;
+  }
+  /* Hide the duplicated set when static so logos aren't repeated. */
+  .item[aria-hidden="true"] {
+    display: none;
+  }
+}

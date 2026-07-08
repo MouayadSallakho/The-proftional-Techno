@@ -1,0 +1,272 @@
+.page {
+  background: var(--bg);
+  color: var(--text);
+  min-block-size: 100vh;
+}
+
+.sectionInner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: var(--space-4);
+}
+.eyebrowLine {
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+/* ============================ Hero ============================ */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-y);
+}
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 70% 15%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.heroGlow {
+  position: absolute;
+  inset-block-start: -25%;
+  inset-inline-end: -10%;
+  inline-size: 55%;
+  block-size: 70%;
+  background: radial-gradient(circle at 60% 40%, var(--accent-glow), transparent 60%);
+  filter: blur(30px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.heroInner {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+.heroCopy {
+  max-inline-size: 640px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  margin-block-end: var(--space-4);
+}
+.badge::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-block-end: var(--space-5);
+}
+.titleAccent {
+  color: var(--text-muted);
+}
+.subtitle {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 58ch;
+  margin-block-end: var(--space-6);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+/* Reused-stats credibility row */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border);
+  margin: 0;
+}
+.trustItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.trustValue {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.trustLabel {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Hero emblem (code-generated, no raster) */
+.heroVisual {
+  display: flex;
+  justify-content: center;
+}
+.emblemFrame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblemHalo {
+  position: absolute;
+  inset: 12%;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    conic-gradient(from 210deg at 55% 45%, transparent, var(--accent-soft), transparent 55%);
+  border: 1px solid var(--border);
+}
+.emblemRing {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glow-accent);
+}
+.emblemMark {
+  position: relative;
+  z-index: var(--z-raised);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 128px;
+  block-size: 128px;
+  border-radius: var(--radius-xl);
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+.tick {
+  position: absolute;
+  inline-size: 18px;
+  block-size: 18px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.tickTL { inset-block-start: 0; inset-inline-start: 0; border-block-start-width: 2px; border-inline-start-width: 2px; }
+.tickTR { inset-block-start: 0; inset-inline-end: 0; border-block-start-width: 2px; border-inline-end-width: 2px; }
+.tickBL { inset-block-end: 0; inset-inline-start: 0; border-block-end-width: 2px; border-inline-start-width: 2px; }
+.tickBR { inset-block-end: 0; inset-inline-end: 0; border-block-end-width: 2px; border-inline-end-width: 2px; }
+
+/* ============================ Capabilities band ============================ */
+.band {
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+}
+
+/* ============================ Curated panel ============================ */
+.curated {
+  padding-block: var(--section-y);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+}
+.curatedCard {
+  position: relative;
+  overflow: clip;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 55%),
+    var(--surface-2);
+  border: 1px solid var(--border-strong);
+  text-align: center;
+}
+.curatedTitle {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  max-inline-size: 26ch;
+  margin-inline: auto;
+  margin-block-end: var(--space-4);
+}
+.curatedText {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  margin-block-end: var(--space-6);
+}
+.curatedActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  justify-content: center;
+  align-items: center;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  transition: gap var(--dur-base) var(--ease-standard);
+}
+.textLink:hover {
+  gap: var(--space-3);
+}
+
+/* ============================ Responsive ============================ */
+@media (min-width: 992px) {
+  .heroInner {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-10);
+  }
+}

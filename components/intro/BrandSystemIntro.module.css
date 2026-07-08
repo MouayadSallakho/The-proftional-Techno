@@ -1,0 +1,388 @@
+/* ============================================================================
+   BrandSystemIntro — "Enterprise Signal Boot Sequence"
+   Home-only cinematic overlay. Composition (top -> bottom):
+     1) five-node orbit / signal system (the main visual)
+     2) Techno Solutions logo, framed by corner brackets (brand identity)
+     3) "One platform. Five disciplines." + subline (the message)
+   Only transform / opacity / stroke-dashoffset animate. --k scales the whole
+   timeline (1 = desktop, 0.64 = compact/mobile).
+
+   The overlay is server-rendered visible (see the component) so it paints on the
+   first frame with no Home-content flash. A CSS auto-hide (`introOutro`) removes
+   it even with JS disabled; when JS hydrates it sets data-hydrated and takes over
+   dismissal. Reduced motion hides the overlay entirely (below).
+   ========================================================================== */
+
+.root {
+  --k: 1; /* timeline speed factor; compact overrides below */
+  --intro-exit: 560ms;
+  --outro-total: 5400ms; /* no-JS CSS auto-hide (a bit after the JS sequence) */
+
+  position: fixed;
+  inset: 0;
+  /* Above all app chrome including the WhatsApp float and mobile drawer (token
+     scale tops out at --z-toast 1400). The Home container is not a stacking
+     context, so this inline overlay competes in the root stacking context and
+     reliably covers everything. */
+  z-index: 10000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  will-change: transform, opacity;
+  /* No-JS fallback: auto-hide after the sequence so the overlay never traps a
+     JS-disabled visitor. Disabled once JS hydrates (data-hydrated). */
+  animation: introOutro var(--outro-total) linear forwards;
+}
+.root[data-hydrated="true"] {
+  animation: none; /* JS now owns dismissal (skip / escape / auto) */
+}
+.root[data-mode="compact"] {
+  --k: 0.65;
+}
+
+/* ---------------------------------------------------------------- backdrop */
+/* Opaque from frame 1 so the (dark) hero underneath never shows through. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(77, 130, 245, 0.12), transparent 55%),
+    var(--bg);
+}
+
+/* Blueprint grid: fades + settles in over the solid backdrop. */
+.gridLayer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, #000 30%, transparent 80%);
+  opacity: 0;
+  transform: scale(1.04);
+  animation: gridIn calc(640ms * var(--k)) ease-out calc(100ms * var(--k)) both;
+}
+
+/* Single subtle scan sweep. */
+.scan {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--brand-base, #4d82f5),
+    transparent
+  );
+  opacity: 0;
+  transform: translateY(-10vh);
+  animation: scanSweep calc(1700ms * var(--k)) ease-in-out calc(250ms * var(--k)) both;
+}
+
+/* ------------------------------------------------- centered composition */
+.composition {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vh, 2.25rem);
+  padding-inline: var(--container-pad, 1.25rem);
+  max-block-size: 100vh;
+}
+
+/* --------------------------------------------------- 1) orbit / signal system */
+.stage {
+  position: relative;
+  inline-size: min(360px, 78vw);
+  aspect-ratio: 1;
+  flex: none;
+}
+.network {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.ring {
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw calc(1100ms * var(--k)) ease-out calc(650ms * var(--k)) both;
+}
+.signal {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
+  animation: draw calc(620ms * var(--k)) ease-out
+    calc((1900ms + var(--i) * 110ms) * var(--k)) both;
+}
+/* Convergence hub where the five signals meet. */
+.hubGlow {
+  fill: var(--brand-base, #4d82f5);
+  opacity: 0;
+  animation: hubIn calc(560ms * var(--k)) ease-out calc(1650ms * var(--k)) both;
+}
+.hubCore {
+  fill: var(--brand-base, #4d82f5);
+  opacity: 0;
+  animation: hubPulse 2800ms ease-in-out calc(1900ms * var(--k)) infinite;
+}
+
+/* discipline nodes (accent chips with a reused glyph) */
+.nodes {
+  position: absolute;
+  inset: 0;
+}
+.node {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 8%, transparent);
+  opacity: 0;
+  /* Centering translate is baked into transform (the individual `translate`
+     property is dropped by the CSS pipeline), so left/top place the node's
+     center exactly on its ring point. */
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: nodePop calc(500ms * var(--k))
+    calc((1000ms + var(--i) * 140ms) * var(--k)) both;
+}
+
+/* --------------------------------------------- 2) brand identity (logo) */
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.6rem, 1.6vw, 1rem) clamp(1rem, 3vw, 1.75rem);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  animation: brandIn calc(640ms * var(--k)) cubic-bezier(0.22, 1, 0.36, 1)
+    calc(2900ms * var(--k)) both;
+}
+.logo {
+  display: block;
+  block-size: auto;
+  inline-size: clamp(120px, 24vw, 176px);
+  filter: drop-shadow(0 8px 30px rgba(77, 130, 245, 0.35));
+}
+.bracket {
+  position: absolute;
+  inline-size: 14px;
+  block-size: 14px;
+  border: 0 solid var(--brand-base, #4d82f5);
+  opacity: 0;
+  animation: bracketIn calc(440ms * var(--k)) ease-out both;
+}
+.bracketTL {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-block-start-width: 2px;
+  border-inline-start-width: 2px;
+  animation-delay: calc(3050ms * var(--k));
+}
+.bracketTR {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-block-start-width: 2px;
+  border-inline-end-width: 2px;
+  animation-delay: calc(3110ms * var(--k));
+}
+.bracketBL {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-block-end-width: 2px;
+  border-inline-start-width: 2px;
+  animation-delay: calc(3170ms * var(--k));
+}
+.bracketBR {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-block-end-width: 2px;
+  border-inline-end-width: 2px;
+  animation-delay: calc(3230ms * var(--k));
+}
+
+/* --------------------------------------------------- 3) message */
+.caption {
+  text-align: center;
+}
+.tagline {
+  font-size: clamp(1.15rem, 0.9rem + 1.6vw, 1.75rem);
+  font-weight: var(--fw-bold, 700);
+  letter-spacing: var(--tracking-tight, -0.01em);
+  color: var(--text);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: captionIn calc(560ms * var(--k)) ease-out calc(3550ms * var(--k)) both;
+}
+.subline {
+  font-size: var(--fs-small, 0.95rem);
+  color: var(--text-muted);
+  margin: 0.5rem 0 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: captionIn calc(560ms * var(--k)) ease-out calc(3800ms * var(--k)) both;
+}
+
+/* ------------------------------------------------------------------- skip */
+.skip {
+  position: absolute;
+  inset-block-start: clamp(1rem, 3vh, 1.75rem);
+  inset-inline-end: clamp(1rem, 3vw, 1.75rem);
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--fs-caption, 0.8rem);
+  font-weight: var(--fw-semibold, 600);
+  letter-spacing: var(--tracking-wide, 0.02em);
+  cursor: pointer;
+  opacity: 0;
+  animation: captionIn calc(360ms * var(--k)) ease-out calc(600ms * var(--k)) both;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.skip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.skip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(77, 130, 245, 0.5));
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------- exit wipe */
+/* Clean upward wipe reveals the hero beneath; the composition compresses
+   slightly as it goes, echoing the system collapsing into the hero's orbit. */
+.root[data-state="exiting"] {
+  transform: translateY(-100%);
+  opacity: 0.92;
+  transition: transform var(--intro-exit) cubic-bezier(0.7, 0, 0.2, 1),
+    opacity var(--intro-exit) ease-in;
+  pointer-events: none;
+}
+.root[data-state="exiting"] .composition {
+  transform: scale(0.95);
+  opacity: 0.35;
+  transition: transform var(--intro-exit) cubic-bezier(0.7, 0, 0.2, 1),
+    opacity var(--intro-exit) ease-in;
+}
+
+/* ------------------------------------------------------------- keyframes */
+@keyframes introOutro {
+  0%,
+  88% {
+    opacity: 1;
+    visibility: visible;
+  }
+  99.9% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes gridIn {
+  to {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+@keyframes scanSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh);
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hubIn {
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes hubPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes nodePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes brandIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes bracketIn {
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes captionIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------- reduced-motion fallback */
+/* Reduced motion: never show the overlay (instant hero). Belt-and-suspenders
+   with the JS path, which also dismisses immediately under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none !important;
+  }
+}
