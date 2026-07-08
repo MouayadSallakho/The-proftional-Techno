@@ -107,7 +107,7 @@ address.linkGroup {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  margin-block-start: var(--space-10);
+  /* margin-block-start: var(--space-10); */
   padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--border);
 }

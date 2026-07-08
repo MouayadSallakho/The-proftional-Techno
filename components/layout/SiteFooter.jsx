@@ -60,19 +60,7 @@ export default function SiteFooter() {
               </Button>
             </div>
 
-            <div className={styles.mapWrapper}>
-              <iframe
-                src={MAP_EMBED_SRC}
-                width="100%"
-                height="200"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={t.footer.mapAlt}
-                className={styles.mapFrame}
-              />
-            </div>
+
           </section>
 
           {/* Quick links */}
